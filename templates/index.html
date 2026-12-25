@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Language Translation Tool</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Language Translator</h1>
+
+        <p class="subtitle">
+            Translate your text into different languages
+        </p>
+
+        <form method="POST">
+
+            <label>Enter Your Text</label>
+
+            <textarea name="text"
+            placeholder="Type your text here..."
+            required>{{ original_text }}</textarea>
+
+            <div class="language-box">
+
+                <div>
+                    <label>From Language</label>
+
+                    <select name="source">
+                        <option value="auto"
+                        {% if source == 'auto' %}selected{% endif %}>
+                            Auto Detect
+                        </option>
+
+                        <option value="en"
+                        {% if source == 'en' %}selected{% endif %}>
+                            English
+                        </option>
+
+                        <option value="ta"
+                        {% if source == 'ta' %}selected{% endif %}>
+                            Tamil
+                        </option>
+
+                        <option value="hi"
+                        {% if source == 'hi' %}selected{% endif %}>
+                            Hindi
+                        </option>
+
+                        <option value="fr"
+                        {% if source == 'fr' %}selected{% endif %}>
+                            French
+                        </option>
+
+                        <option value="es"
+                        {% if source == 'es' %}selected{% endif %}>
+                            Spanish
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>To Language</label>
+
+                    <select name="target">
+
+                        <option value="ta"
+                        {% if target == 'ta' %}selected{% endif %}>
+                            Tamil
+                        </option>
+
+                        <option value="en"
+                        {% if target == 'en' %}selected{% endif %}>
+                            English
+                        </option>
+
+                        <option value="hi"
+                        {% if target == 'hi' %}selected{% endif %}>
+                            Hindi
+                        </option>
+
+                        <option value="fr"
+                        {% if target == 'fr' %}selected{% endif %}>
+                            French
+                        </option>
+
+                        <option value="es"
+                        {% if target == 'es' %}selected{% endif %}>
+                            Spanish
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Translate
+            </button>
+
+        </form>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if translated_text %}
+
+            <div class="result">
+
+                <h2>Translated Text</h2>
+
+                <p id="translatedText">
+                    {{ translated_text }}
+                </p>
+
+                <button type="button"
+                class="copy-button"
+                onclick="copyText()">
+                    Copy Translation
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <script>
+        function copyText() {
+            const text = document.getElementById(
+                "translatedText"
+            ).innerText;
+
+            navigator.clipboard.writeText(text)
+                .then(() => alert("Translation copied!"))
+                .catch(() => alert("Unable to copy text"));
+        }
+    </script>
+
+</body>
+</html>
